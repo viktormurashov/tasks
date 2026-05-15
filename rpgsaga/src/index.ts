@@ -1,18 +1,13 @@
-export function sum(a: number, b: number): number {
-  return a + b;
-}
+import { HeroFactory } from './factories/HeroFactory';
+import { Game } from './core/Game';
+import { Logger } from './utils/Logger';
 
-// Example usage of the addNumbers function
-console.log("Hello world");
+// 1. Генерируем 4 случайных героя (четное кол-во)
+const participants = HeroFactory.createRandomArmy(4);
 
-// Adding two integers
-const result1 = sum(5, 3);
-console.log(`5 + 3 = ${result1}`);
+Logger.log("=== НАЧАЛО ТУРНИРА RPG SAGA ===");
+participants.forEach(p => Logger.log(`${p.className} ${p.name} (HP: ${p.health}, STR: ${p.strength})`));
 
-// Adding two floating-point numbers
-const result2 = sum(2.5, 3.7);
-console.log(`2.5 + 3.7 = ${result2}`);
-
-// Adding an integer and a floating-point number
-const result3 = sum(10, 4.2);
-console.log(`10 + 4.2 = ${result3}`);
+// 2. Запускаем игру
+const game = new Game(participants);
+game.start();
