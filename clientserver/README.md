@@ -1,32 +1,69 @@
-# clientserver
+# To-Do App
 
-Монорепозиторий **npm workspaces**: пакет **`client/`** (React + Vite) и **`server/`** (Express + TypeScript).
+Full-stack To-Do application with Go backend, React frontend, and PostgreSQL.
 
-Подробные инструкции по каждой части — в **[`client/README.md`](client/README.md)** и **[`server/README.md`](server/README.md)**.
+## Stack
 
-## Перед запуском
+- Go
+- Gin
+- React
+- PostgreSQL
+- Docker Compose
 
-1. Установите **[Node.js](https://nodejs.org/)** (рекомендуется LTS, например 20.x).
-2. В этой папке (`clientserver/`) выполните:
+## Features
+
+- Create tasks
+- Edit tasks
+- Delete tasks
+
+## Project Structure
+
+- `backend/` - Go API server
+- `frontend/` - React client
+- `docker-compose.yml` - local multi-container setup
+
+## Run Locally
+
+Prerequisites:
+
+- Go 1.22+
+- Node.js 18+
+- npm
+
+Backend:
 
 ```bash
-npm install
+cd backend
+go run ./cmd/app
 ```
 
-## Запуск и проверки
+Frontend:
 
-| Команда              | Назначение                                                                 |
-| -------------------- | -------------------------------------------------------------------------- |
-| `npm run client:dev` | Dev-сервер фронтенда (Vite), пакет `client`                                |
-| `npm run server:dev` | Dev-сервер API с перезапуском, пакет `server`                              |
-| `npm test`           | Тесты сервера (Vitest), из корня вызывается workspace `server`             |
-| `npm run lint`       | ESLint во всех workspaces, где объявлен скрипт `lint`                    |
-| `npm run format`     | Prettier во всех workspaces                                                |
-| `npm run format:check` | Проверка форматирования Prettier без записи                            |
+```bash
+cd frontend
+npm install
+npm start
+```
 
-Обычно в разработке в **двух терминалах** параллельно: `npm run server:dev` и `npm run client:dev`.
+Frontend will be available at `http://localhost:3000`.
 
-## Как работать в проекте
+## Run With Docker
 
-- В **VS Code / Cursor** можно открыть **`clientserver.code-workspace`** для удобной работы с обоими пакетами.
-- Скрипты вида `build`, `lint`, `test` для конкретного пакета запускайте из каталога `client/` или `server/` (см. их README) либо через `npm run <script> -w client` / `-w server`.
+Prerequisites:
+
+- Docker
+- Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Environment
+
+Main environment variables are stored in `.env` and used by `docker-compose.yml`.
+
+Typical values include:
+
+- backend and frontend container names
+- database connection settings
+- API base path for frontend proxy
