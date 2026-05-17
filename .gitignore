@@ -1,4 +1,5 @@
 node_modules/
+rpgsaga/game-log.txt
 dist/
 coverage/
 *.log
