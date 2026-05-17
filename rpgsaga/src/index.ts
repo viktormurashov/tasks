@@ -1,18 +1,22 @@
-export function sum(a: number, b: number): number {
-  return a + b;
+import { DEFAULT_HERO_NAMES } from "./constants.js";
+import { Game } from "./game/Game.js";
+import { Logger } from "./logging/Logger.js";
+import { DefaultRandomProvider } from "./random/DefaultRandomProvider.js";
+
+const playerCount = Number(process.argv[2] ?? 8);
+
+if (!Number.isInteger(playerCount) || playerCount < 2 || playerCount % 2 !== 0) {
+  console.error("Usage: npm run start -- <even-player-count>=8");
+  process.exit(1);
 }
 
-// Example usage of the addNumbers function
-console.log("Hello world");
+const logger = new Logger();
+const game = new Game(
+  playerCount,
+  DEFAULT_HERO_NAMES,
+  new DefaultRandomProvider(),
+  logger,
+);
 
-// Adding two integers
-const result1 = sum(5, 3);
-console.log(`5 + 3 = ${result1}`);
-
-// Adding two floating-point numbers
-const result2 = sum(2.5, 3.7);
-console.log(`2.5 + 3.7 = ${result2}`);
-
-// Adding an integer and a floating-point number
-const result3 = sum(10, 4.2);
-console.log(`10 + 4.2 = ${result3}`);
+game.play();
+logger.writeToFile("game-log.txt");
