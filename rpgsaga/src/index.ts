@@ -1,18 +1,7 @@
-export function sum(a: number, b: number): number {
-  return a + b;
-}
+import { Game } from './core/Game';
 
-// Example usage of the addNumbers function
-console.log("Hello world");
+// Задаем изначальное ЧЕТНОЕ количество героев (например, 4 или 8)
+const TOTAL_HEROES = 4;
 
-// Adding two integers
-const result1 = sum(5, 3);
-console.log(`5 + 3 = ${result1}`);
-
-// Adding two floating-point numbers
-const result2 = sum(2.5, 3.7);
-console.log(`2.5 + 3.7 = ${result2}`);
-
-// Adding an integer and a floating-point number
-const result3 = sum(10, 4.2);
-console.log(`10 + 4.2 = ${result3}`);
+const game = new Game(TOTAL_HEROES);
+game.startTournament();
