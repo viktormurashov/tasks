@@ -1,18 +1,20 @@
-export function sum(a: number, b: number): number {
-  return a + b;
-}
+import { Game } from "./core/game.js";
+import { Logger } from "./core/logger.js";
 
-// Example usage of the addNumbers function
-console.log("Hello world");
+const names = [
+  "Артур",
+  "Гэндальф",
+  "Эльдар",
+  "Вильямс",
+  "Луна",
+  "Кассий",
+  "Рагнар",
+  "Мира",
+  "Селена",
+  "Торин"
+];
 
-// Adding two integers
-const result1 = sum(5, 3);
-console.log(`5 + 3 = ${result1}`);
+const logger = new Logger();
+const game = new Game(logger);
 
-// Adding two floating-point numbers
-const result2 = sum(2.5, 3.7);
-console.log(`2.5 + 3.7 = ${result2}`);
-
-// Adding an integer and a floating-point number
-const result3 = sum(10, 4.2);
-console.log(`10 + 4.2 = ${result3}`);
+game.runTournament(8, names);
