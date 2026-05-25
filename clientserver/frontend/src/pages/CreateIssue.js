@@ -15,19 +15,18 @@ function CreateForm() {
         };
 
         try {
-            const responce = await fetch(`/api/tasks`, {
+            const response = await fetch(`/api/tasks`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify(data),
             });
-            const result = await responce.json();
-            console.log('Responce from server:', result)
+            const result = await response.json();
+            console.log('Response from server:', result)
         } catch (error) {
             console.error("Error while post", error)
         }
-        window.location.reload()
     };
 
     return (
@@ -47,7 +46,7 @@ function CreateForm() {
             </div>
 
             <div className='create-btn'>
-            <button>Create!</button>
+            <button type="submit">Create!</button>
             </div>
         </form></center>
     );

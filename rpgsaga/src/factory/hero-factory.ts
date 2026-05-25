@@ -34,6 +34,16 @@ export class HeroFactory {
     minStrength = 5,
     maxStrength = 30
   ): Hero[] {
+    if (count <= 0) {
+      throw new Error("Hero count must be greater than zero");
+    }
+    if (names.length === 0) {
+      throw new Error("At least one hero name must be provided");
+    }
+    if (minHealth > maxHealth || minStrength > maxStrength) {
+      throw new Error("Invalid random ranges for hero stats");
+    }
+
     const types = [HeroType.Knight, HeroType.Archer, HeroType.Mage];
     const heroes: Hero[] = [];
 

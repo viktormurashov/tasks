@@ -3,7 +3,6 @@ package delivery
 import (
 	"backend/internal/domain"
 	"backend/internal/usecases"
-	"fmt"
 	"net/http"
 	"strconv"
 
@@ -36,7 +35,9 @@ func (h *IssueHandler) Create(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, gin.H{})
+	c.JSON(http.StatusCreated, gin.H{
+		"response": newIssue,
+	})
 }
 
 func (h *IssueHandler) FindByID(c *gin.Context) {
@@ -49,7 +50,6 @@ func (h *IssueHandler) FindByID(c *gin.Context) {
 		return
 	}
 	issue, _, err := h.service.FindByID(id)
-	fmt.Println(err)
 	if err != nil {
 		c.JSON(http.StatusNotFound, gin.H{
 			"error": "issue with this id not found",
@@ -81,7 +81,16 @@ func (h *IssueHandler) Update(c *gin.Context) {
 		return
 	}
 
-	h.service.Update(&updatedIssue, id)
+	if err := h.service.Update(&updatedIssue, id); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"response": updatedIssue,
+	})
 }
 
 func (h *IssueHandler) ReturnAllIssues(c *gin.Context) {
@@ -117,4 +126,8 @@ func (h *IssueHandler) Delete(c *gin.Context) {
 		})
 		return
 	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"response": "deleted",
+	})
 }

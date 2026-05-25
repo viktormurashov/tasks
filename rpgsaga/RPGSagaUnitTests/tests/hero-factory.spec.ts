@@ -21,4 +21,11 @@ describe("HeroFactory", () => {
     expect(heroes).toHaveLength(4);
     expect(heroes.every((hero) => hero.getName() === "A")).toBe(true);
   });
+
+  it("throws when names list is empty", () => {
+    const factory = new HeroFactory();
+    const random = { nextInt: () => 0, chance: () => true };
+
+    expect(() => factory.createRandomHeroes(2, [], random)).toThrow("At least one hero name");
+  });
 });

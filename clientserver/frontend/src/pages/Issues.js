@@ -15,9 +15,10 @@ const [idToEdit, setIDToEdit] = useState(null);
 useEffect(() => {
   axios.get(`/api/tasks`)
   .then(resp => {
-    setIssues(resp.data.response);
+    setIssues(resp.data.response || []);
   })
   .catch(() => {
+    setIssues([]);
   })
 }, [])
 
@@ -58,13 +59,13 @@ const filterIssues = filter === 'All'
               ))}
             </div>
             
-            {filterIssues.length === 0 && (
+            {filterIssues.length === 0 ? (
               <h2 className="no-issues">No issues with status "{filter}"</h2>
-            ) || (
-            <div>
-              <ul class="issues">
-              {filterIssues.map((issue, index) => (
-              <li key={index} className="issue-card">
+            ) : (
+              <div>
+              <ul className="issues">
+              {filterIssues.map((issue) => (
+              <li key={issue.IssueID} className="issue-card">
                 <p>Summary: {issue.Summary}</p>
                 <p>Description: {issue.Description}</p>
                 <p>Status: {issue.Status}</p>

@@ -41,8 +41,8 @@ func CreateIssueTable(db *gorm.DB) error {
 
 // Create implements repository.IssueRepository.
 func (i *issueRepository) Create(issue *domain.Issue) error {
-	i.db.Create(&issue)
-	return nil
+	tx := i.db.Create(&issue)
+	return tx.Error
 }
 
 // Delete implements repository.IssueRepository.
@@ -54,28 +54,31 @@ func (i *issueRepository) Delete(id int) error {
 // FindByID implements repository.IssueRepository.
 func (i *issueRepository) FindByID(id int) (*domain.Issue, int, error) {
 	issue := &domain.Issue{}
-	tx := i.db.Find(&issue, id)
-	if issue.IssueID != 0 {
-		return issue, issue.IssueID, tx.Error
+	tx := i.db.First(&issue, id)
+	if tx.Error == nil {
+		return issue, issue.IssueID, nil
 	}
-	return nil, 0, fmt.Errorf("no issue was found")
+	return nil, 0, fmt.Errorf("no issue was found: %w", tx.Error)
 }
 
 // ReturnAllIssues implements repository.IssueRepository.
 func (i *issueRepository) ReturnAllIssues() ([]domain.Issue, error) {
 	issues := []domain.Issue{}
-	i.db.Find(&issues)
-	if len(issues) == 0 {
-		return nil, fmt.Errorf("looks like db is empty")
+	tx := i.db.Find(&issues)
+	if tx.Error != nil {
+		return nil, tx.Error
 	}
 	return issues, nil
 }
 
 // Update implements repository.IssueRepository.
 func (i *issueRepository) Update(issue *domain.Issue, id int) error {
-	tx := i.db.Where("issue_id = ?", id).UpdateColumns(issue)
+	tx := i.db.Model(&domain.Issue{}).Where("issue_id = ?", id).Updates(issue)
 	if tx.Error != nil {
 		return tx.Error
+	}
+	if tx.RowsAffected == 0 {
+		return fmt.Errorf("no issue was updated")
 	}
 	return nil
 }
